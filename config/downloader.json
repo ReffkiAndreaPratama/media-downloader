@@ -1,10 +1,10 @@
 ﻿{
     "port":  8759,
+    "outDir":  "downloads",
     "command":  [
-                    "D:\\telegram-ai-bot\\venv\\Scripts\\python.exe",
-                    "C:\\Users\\tama\\AppData\\Local\\Temp\\opencode\\fake_dl.py",
-                    "{url}",
-                    "{outdir}"
-                ],
-    "outDir":  "C:\\Users\\tama\\AppData\\Local\\Temp\\opencode\\dl_out"
+                    "yt-dlp",
+                    "-o",
+                    "{outdir}/%(title)s.%(ext)s",
+                    "{url}"
+                ]
 }

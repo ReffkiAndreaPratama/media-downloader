@@ -18,7 +18,8 @@ try {
 
     "== mulai $started ==" | Set-Content -LiteralPath $logPath -Encoding UTF8
     "== perintah: $($command -join ' ')" | Add-Content -LiteralPath $logPath -Encoding UTF8
-    & $exe @exeArgs *>> $logPath
+    # Out-File UTF8: redirection `*>>` menulis UTF-16 dan membuat log tidak terbaca sebagai teks.
+    & $exe @exeArgs *>&1 | Out-File -LiteralPath $logPath -Encoding utf8 -Append
     $exit = $LASTEXITCODE
     if ($null -eq $exit) { $exit = 0 }
 } catch {

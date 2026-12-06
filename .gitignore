@@ -1,3 +1,7 @@
+# runtime data
 data/
 downloads/
+*.log
+
+# OS
 Thumbs.db

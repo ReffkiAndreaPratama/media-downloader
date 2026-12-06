@@ -65,7 +65,11 @@ function Invoke-DownloaderRoute {
             $safe = $id -replace '[^a-zA-Z0-9]', ''
             $logPath = Join-Path (Join-Path (Join-Path $Root 'data') 'logs') "$safe.log"
             $text = ''
-            if (Test-Path -LiteralPath $logPath) { $text = Get-Content -LiteralPath $logPath -Raw -Encoding UTF8 }
+            if (Test-Path -LiteralPath $logPath) {
+                $text = Get-Content -LiteralPath $logPath -Raw -Encoding UTF8
+                # log lama bisa berisi potongan UTF-16 (redirection `*>>`); buang NUL agar tetap terbaca
+                if ($text) { $text = $text -replace [char]0, '' }
+            }
             Send-JsonResponse -Stream $Stream -Data @{ ok = $true; id = $safe; log = $text }
             return
         }
