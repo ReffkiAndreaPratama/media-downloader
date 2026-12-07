@@ -1,4 +1,4 @@
-# Routing HTTP media downloader
+﻿# Routing HTTP media downloader
 
 function Get-LanIpAddress {
     try {
@@ -34,6 +34,8 @@ function Invoke-DownloaderRoute {
 
         if ($path -eq '/api/queue') {
             if ($method -eq 'GET') {
+                # lazy scheduler: jalankan item berikutnya bila tidak ada yang berjalan
+                try { Start-NextJob -Root $Root -Config $Config | Out-Null } catch { }
                 Send-JsonResponse -Stream $Stream -Data @{ ok = $true; items = @(Get-QueueItems) }
                 return
             }
@@ -105,3 +107,4 @@ function Invoke-DownloaderRoute {
         try { Send-JsonResponse -Stream $Stream -StatusCode 500 -Data @{ ok = $false; message = $_.Exception.Message } } catch { }
     }
 }
+
